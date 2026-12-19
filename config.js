@@ -46,9 +46,9 @@ window.INVITE = {
     "We look forward to celebrating surrounded by your love, laughter and blessings.",
   ],
 
-  // Put a music file (MP3 or AAC) in the assets folder and write its path here.
+  // Put a music file (MP3 or M4A) in the assets folder and write its path here.
   // Left empty, the page plays a soft built-in melody.
-  music: "assets/song.aac",
+  music: "assets/song.m4a",
   // Second of the song where it starts, and where it comes back to when it repeats.
-  musicStart: 0,
+  musicStart: 19,
 };

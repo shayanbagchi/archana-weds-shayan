@@ -149,7 +149,6 @@
   function song() {
     const from = data.musicStart || 0;
     const audio = new Audio(data.music);
-    audio.preload = "auto";
     audio.currentTime = from;
     audio.addEventListener("ended", () => {
       audio.currentTime = from;
@@ -172,9 +171,6 @@
     soundButton.setAttribute("aria-pressed", String(on));
     soundButton.setAttribute("aria-label", on ? "Pause music" : "Play music");
   }
-
-  // Start fetching the song while the envelope is still on screen, so it is ready when tapped.
-  if (data.music) player = song();
 
   soundButton.addEventListener("click", () => setMusic(soundButton.getAttribute("aria-pressed") !== "true"));
   document.addEventListener("visibilitychange", () => {
