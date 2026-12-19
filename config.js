@@ -48,7 +48,7 @@ window.INVITE = {
 
   // Put a music file (MP3 or M4A) in the assets folder and write its path here.
   // Left empty, the page plays a soft built-in melody.
-  music: "assets/song.m4a",
+  music: "assets/music.m4a",
   // Second of the song where it starts, and where it comes back to when it repeats.
-  musicStart: 19,
+  musicStart: 0,
 };

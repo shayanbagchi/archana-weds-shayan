@@ -145,11 +145,36 @@
     return { play: () => ctx.resume(), pause: () => ctx.suspend() };
   }
 
+  // The song is downloaded while the envelope is on screen and then played from the phone.
+  // A guest who taps before it has arrived hears it straight from the site instead.
+  const download = new AbortController();
+  let saved = "";
+
+  function fetchSong() {
+    if (!data.music || player) return;
+    fetch(data.music, { signal: download.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(response.status);
+        return response.arrayBuffer();
+      })
+      .then((bytes) => {
+        saved = URL.createObjectURL(new Blob([bytes], { type: "audio/mp4" }));
+      })
+      .catch(() => {});
+  }
+
   // The song begins at musicStart, and returns there rather than to the very beginning.
   function song() {
+    if (!saved) download.abort();
     const from = data.musicStart || 0;
-    const audio = new Audio(data.music);
-    audio.currentTime = from;
+    const audio = new Audio(saved || data.music);
+    if (from) audio.currentTime = from;
+    audio.addEventListener("error", () => {
+      if (!audio.src.startsWith("blob:")) return;
+      // the saved copy would not play, so use the one on the site
+      audio.src = data.music;
+      setTimeout(() => setMusic(true));
+    });
     audio.addEventListener("ended", () => {
       audio.currentTime = from;
       audio.play();
@@ -187,6 +212,8 @@
   const LENGTH = 3050;
   const sheets = Array.from({ length: 5 }, (_, i) => Object.assign(new Image(), { src: `assets/open${i}.webp` }));
   const loaded = Promise.all(sheets.map((sheet) => sheet.decode())).then(() => true, () => false);
+  // the opening comes first; the song follows it
+  loaded.then(fetchSong);
 
   function drawFrame(index) {
     const sheet = sheets[Math.floor(index / 12)];
