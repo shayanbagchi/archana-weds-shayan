@@ -28,7 +28,7 @@ window.INVITE = {
 
   // "picture" is the drawing beside each event. Leave it out for none.
   events: [
-    { day: "Monday, 8 March", time: "3:00 pm", title: "Mehandi", picture: "assets/mehandi.webp", note: "Henna, music and a slow afternoon" },
+    { day: "Monday, 8 March", time: "3:00 pm", title: "Mehendi", picture: "assets/mehandi.webp", note: "Henna, music and a slow afternoon" },
     { day: "Monday, 8 March", time: "8:00 pm", title: "Engagement", picture: "assets/engagement.webp", note: "Rings, blessings and an evening together" },
     { day: "Tuesday, 9 March", time: "8:00 am", title: "Haldi", picture: "assets/haldi.webp", note: "Turmeric, marigolds and a little chaos" },
     { day: "Tuesday, 9 March", time: "3:00 pm", title: "Wedding", picture: "assets/wedding.webp", note: "Sacred vows and seven pheras beneath the mandap" },
@@ -46,9 +46,9 @@ window.INVITE = {
     "We look forward to celebrating surrounded by your love, laughter and blessings.",
   ],
 
-  // Put a music file (MP3 or M4A) in the assets folder and write its path here.
+  // Put a music file (MP3 or AAC) in the assets folder and write its path here.
   // Left empty, the page plays a soft built-in melody.
-  music: "assets/song.m4a",
+  music: "assets/song.aac",
   // Second of the song where it starts, and where it comes back to when it repeats.
-  musicStart: 19,
+  musicStart: 0,
 };
